@@ -1,0 +1,4 @@
+product_name,product_category,quantity,unit_price,sale_date,order_ref,customer_email
+Sourdough Loaf,Bread,2,8.50,2026-01-05,DEMO-1001,
+Sourdough Loaf,Bread,1,8.50,2026-01-08,DEMO-1002,
+Seasonal Tart,Pastries,1,18.00,2026-01-05,DEMO-1001,

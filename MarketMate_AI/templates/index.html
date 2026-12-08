@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}MarketMate AI | Your growth partner{% endblock %}
+{% block public_content %}
+<nav class="public-nav">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">M</span><span>MarketMate<span class="brand-ai"> AI</span></span></a>
+  <button class="public-menu-toggle" id="publicMenuToggle" aria-label="Open menu">☰</button>
+  <div class="public-links" id="publicLinks"><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#about">About</a></div>
+  <div class="nav-actions"><a class="login-link" href="{{ url_for('login') }}">Log in</a><a class="button button-primary button-small" href="{{ url_for('register') }}">Get started <span>→</span></a></div>
+</nav>
+<main>
+  <section class="hero section-wrap" id="home">
+    <div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> YOUR SMALL BUSINESS, BIGGER</div>
+      <h1>Your Smart AI Marketing Partner for <span>Business Growth</span></h1>
+      <p>Empowering small businesses with intelligent marketing strategies, AI-generated content, sales insights, and customer engagement tools.</p>
+      <div class="hero-actions"><a class="button button-primary" href="{{ url_for('register') }}">Get started <span>→</span></a><a class="button button-light" href="#features">Explore features <span>↘</span></a></div>
+      <div class="hero-proof"><div class="proof-avatars"><span>J</span><span>M</span><span>A</span></div><span>Made for the people behind<br><b>great local businesses</b></span></div>
+    </div>
+    <div class="hero-visual" aria-label="Illustration of the MarketMate business dashboard">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="preview-card">
+        <div class="preview-head"><div><small>ILLUSTRATIVE DASHBOARD PREVIEW</small><h3>Good morning, Jamie 👋</h3></div><div class="preview-avatar">J</div></div>
+        <p class="preview-sub">Here’s your business at a glance.</p>
+        <div class="preview-stats"><div><small>Total revenue</small><b>$8,420</b><em>↗ 12.8%</em></div><div><small>Orders</small><b>248</b><em>↗ 8.2%</em></div></div>
+        <div class="preview-chart"><div class="chart-heading"><b>Revenue overview</b><small>Last 6 months</small></div><div class="mini-chart"><i style="height:34%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:73%"></i><i style="height:100%"></i></div><div class="chart-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div></div>
+        <div class="preview-tip"><span>✦</span><div><b>A little insight for you</b><small>Your weekend posts are getting more attention. Keep it going!</small></div><span class="tip-arrow">↗</span></div>
+      </div>
+      <div class="float-pill float-ai"><span>✦</span> Your AI co-pilot</div><div class="float-pill float-growth"><span>↗</span> Growth starts here</div>
+    </div>
+  </section>
+  <section class="trust-strip"><span>BUILT FOR THE BUSINESSES THAT MAKE OUR COMMUNITIES</span><div><b>Local shops</b><i>✦</i><b>Independents</b><i>✦</i><b>Growing brands</b><i>✦</i><b>Big ideas</b></div></section>
+  <section class="section-wrap section-block" id="features"><div class="section-intro"><div class="eyebrow">YOUR WHOLE TOOLKIT, TOGETHER</div><h2>Small business hustle.<br><span>Big-business smarts.</span></h2><p>No marketing department? No problem. Everything you need to show up, stand out, and grow — all in one friendly place.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card feature-lavender"><div class="feature-icon">✦</div><h3>Content that clicks</h3><p>Write scroll-stopping captions, product stories, and promos that sound like you.</p><span class="feature-link">AI content studio ↗</span></article>
+      <article class="feature-card feature-peach"><div class="feature-icon">◉</div><h3>Know your numbers</h3><p>Turn sales into simple, clear insights. See what’s working and where to focus next.</p><span class="feature-link">Sales analytics ↗</span></article>
+      <article class="feature-card feature-mint"><div class="feature-icon">⌁</div><h3>Plans that fit your budget</h3><p>Get practical marketing ideas built around your business, your goals, and your budget.</p><span class="feature-link">Smart strategy ↗</span></article>
+      <article class="feature-card feature-blue"><div class="feature-icon">♡</div><h3>Offers worth sharing</h3><p>Dream up thoughtful promos and bundles your customers will actually love.</p><span class="feature-link">Offer generator ↗</span></article>
+    </div>
+  </section>
+  <section class="how-section" id="how"><div class="section-wrap how-inner"><div class="eyebrow">GET GOING IN MINUTES</div><h2>Less figuring it out.<br><span>More moving forward.</span></h2><div class="steps-grid"><article><div class="step-number">01</div><h3>Tell us about your business</h3><p>A few details help MarketMate make its ideas feel like they’re made just for you.</p></article><article><div class="step-number">02</div><h3>Pick what you need today</h3><p>Dream up a campaign, plan your week, or take a closer look at your sales.</p></article><article><div class="step-number">03</div><h3>Make it yours and grow</h3><p>Take the ideas, put your own spin on them, and see what works for your customers.</p></article></div></div></section>
+  <section class="section-wrap benefit-section" id="about"><div class="benefit-art"><div class="benefit-orb"></div><div class="benefit-note"><span>✦</span><b>A good idea, right on time.</b><small>That’s the MarketMate feeling.</small></div><div class="benefit-stat"><small>Marketing, made manageable</small><b>One step at a time <span>↗</span></b></div></div><div class="benefit-copy"><div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div><h2>You bring the passion.<br><span>We’ll help with the plan.</span></h2><p>Running a business is a lot. MarketMate makes marketing feel less like another job and more like your next good idea.</p><ul><li><span>✓</span> Practical help, without the jargon</li><li><span>✓</span> Suggestions shaped around your business</li><li><span>✓</span> Your data stays yours</li></ul><a href="{{ url_for('register') }}" class="text-link">Find your next good idea <b>→</b></a></div></section>
+  <section class="testimonial-section"><div class="section-wrap"><div class="eyebrow">KIND WORDS, CLEARLY LABELLED</div><h2>A little inspiration from<br><span>our demo community.</span></h2><p class="demo-label">Sample testimonials for demonstration — not real customer endorsements.</p><div class="testimonial-grid"><article><div class="stars">★★★★★</div><p>“Finally, marketing help that feels doable. I have ideas I can actually try between everything else.”</p><div class="testimonial-person"><span class="person-avatar">S</span><div><b>Sam Rivera</b><small>Demo owner · neighborhood bakery</small></div></div></article><article><div class="stars">★★★★★</div><p>“The sales view makes it easier to spot what people come back for. That’s been a helpful starting point.”</p><div class="testimonial-person"><span class="person-avatar person-two">T</span><div><b>Taylor Kim</b><small>Demo owner · independent shop</small></div></div></article><article><div class="stars">★★★★★</div><p>“I can go from a product idea to a draft post in minutes, then make it sound like my business.”</p><div class="testimonial-person"><span class="person-avatar person-three">A</span><div><b>Alex Morgan</b><small>Demo owner · growing brand</small></div></div></article></div></div></section>
+  <section class="cta-section"><div class="section-wrap cta-inner"><div class="eyebrow">READY WHEN YOU ARE</div><h2>Your next great idea<br>starts <span>right here.</span></h2><p>Good marketing doesn’t have to be complicated. Let’s make it yours.</p><a class="button button-white" href="{{ url_for('register') }}">Get started for free <span>→</span></a><small>No credit card. No pressure. Just a little momentum.</small><div class="cta-spark">✧</div></div></section>
+</main>
+<footer class="public-footer"><div class="section-wrap footer-main"><div><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">M</span><span>MarketMate<span class="brand-ai"> AI</span></span></a><p>A little more confidence<br>for your next big idea.</p></div><div><b>Explore</b><a href="#features">Features</a><a href="#how">How it works</a><a href="#about">About us</a></div><div><b>Get started</b><a href="{{ url_for('register') }}">Create an account</a><a href="{{ url_for('login') }}">Log in</a></div><div><b>Say hello</b><a href="mailto:hello@marketmate.example">hello@marketmate.example</a><span>Made for small business, everywhere.</span></div></div><div class="section-wrap footer-bottom"><span>© 2026 MarketMate AI. Built for the doers.</span><span>Thoughtful tools for independent business.</span></div></footer>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Log in · MarketMate AI{% endblock %}
+{% block public_content %}
+<main class="auth-page"><a class="brand auth-brand" href="{{ url_for('index') }}"><span class="brand-mark">M</span><span>MarketMate<span class="brand-ai"> AI</span></span></a><div class="auth-card"><div class="auth-icon">✦</div><h1>Welcome back</h1><p>Your next good idea is waiting.</p><form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@yourbusiness.com"></label><label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Your password"></label><button class="button button-primary button-wide" type="submit">Log in <span>→</span></button></form><div class="auth-switch">New to MarketMate? <a href="{{ url_for('register') }}">Create an account</a></div></div><a href="{{ url_for('index') }}" class="back-home">← Back to home</a></main>
+{% endblock %}

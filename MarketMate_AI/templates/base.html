@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="MarketMate AI — practical marketing tools for small businesses.">
+  <title>{% block title %}MarketMate AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% if session.get('user_id') %}dashboard-body{% endif %}">
+{% if session.get('user_id') %}
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">M</span><span>MarketMate<span class="brand-ai"> AI</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a class="{% if request.endpoint == 'business_profile' %}active{% endif %}" href="{{ url_for('business_profile') }}"><span class="nav-icon">◈</span>Business profile</a>
+        <a class="{% if request.endpoint == 'content_generator' %}active{% endif %}" href="{{ url_for('content_generator') }}"><span class="nav-icon">✦</span>Content generator</a>
+        <a class="{% if request.endpoint == 'strategy' %}active{% endif %}" href="{{ url_for('strategy') }}"><span class="nav-icon">◎</span>Marketing strategy</a>
+        <a class="{% if request.endpoint == 'sales_analysis' %}active{% endif %}" href="{{ url_for('sales_analysis') }}"><span class="nav-icon">▥</span>Sales analytics</a>
+        <a class="{% if request.endpoint in ['offer_generator','review_campaign'] %}active{% endif %}" href="{{ url_for('offer_generator') }}"><span class="nav-icon">◇</span>Offer generator</a>
+        <a class="{% if request.endpoint == 'customer_insights' %}active{% endif %}" href="{{ url_for('customer_insights') }}"><span class="nav-icon">♧</span>Customer insights</a>
+        <a class="{% if request.endpoint == 'chatbot' %}active{% endif %}" href="{{ url_for('chatbot') }}"><span class="nav-icon">✧</span>AI assistant</a>
+      </nav>
+      <div class="side-bottom">
+        <a class="{% if request.endpoint == 'settings' %}active{% endif %}" href="{{ url_for('settings') }}"><span class="nav-icon">⚙</span>Settings</a>
+        <form action="{{ url_for('logout') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="side-logout" type="submit"><span class="nav-icon">↪</span>Log out</button>
+        </form>
+        <div class="user-chip"><span class="avatar">{{ (session.get('user_name') or 'M')[0]|upper }}</span><span><b>{{ session.get('user_name') }}</b><small>Business owner</small></span></div>
+      </div>
+    </aside>
+    <main class="app-main">
+      <header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button><div class="topbar-crumb">Workspace <span>/</span> <b>{% block breadcrumb %}Overview{% endblock %}</b></div><a class="topbar-help" href="{{ url_for('chatbot') }}">✧ <span>Ask MarketMate</span></a></header>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      <section class="page-content">{% block content %}{% endblock %}</section>
+    </main>
+  </div>
+{% else %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="public-flash">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block public_content %}{% endblock %}
+{% endif %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
